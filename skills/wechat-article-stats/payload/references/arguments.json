@@ -1,0 +1,47 @@
+{
+  "method": "POST",
+  "parameters": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": true,
+      "descriptionZh": "公众号文章链接（https:/",
+      "descriptionEn": "mp.weixin.qq.com/s/… 或带 __biz 的长链）/WeChat MP article URL (https://mp.weixin.qq.com/s/… or long URL with __biz)",
+      "example": "https://mp.weixin.qq.com/s/TSNQKkRpN1qbKsT7BvzqIw",
+      "in": "body"
+    },
+    {
+      "name": "raw",
+      "type": "boolean",
+      "required": false,
+      "descriptionZh": "True=原始响应；False=精简解析结构",
+      "descriptionEn": "True=raw response; False=simplified parsed structure",
+      "example": "",
+      "in": "body"
+    }
+  ],
+  "requestBodyRequired": true,
+  "requestBodySchema": {
+    "properties": {
+      "url": {
+        "type": "string",
+        "maxLength": 2048,
+        "pattern": "^https?://mp\\.weixin\\.qq\\.com/s([/?].+)?$",
+        "title": "Url",
+        "description": "公众号文章链接（https://mp.weixin.qq.com/s/… 或带 __biz 的长链）/WeChat MP article URL (https://mp.weixin.qq.com/s/… or long URL with __biz)",
+        "example": "https://mp.weixin.qq.com/s/TSNQKkRpN1qbKsT7BvzqIw"
+      },
+      "raw": {
+        "type": "boolean",
+        "title": "Raw",
+        "description": "True=原始响应；False=精简解析结构/True=raw response; False=simplified parsed structure",
+        "default": true
+      }
+    },
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "title": "FetchArticleDetailRequest"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "key": "wechat.article.stats",
+  "slug": "wechat-article-stats",
+  "name": "公众号文章互动数采集",
+  "version": "1.0.1"
+}
